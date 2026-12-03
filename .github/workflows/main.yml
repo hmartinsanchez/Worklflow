@@ -1,22 +1,24 @@
-name: 2ariketa
-on: 
-  push:
-    branches: [ "main" ]
-jobs:
-  paso1:
-    runs-on: ubuntu-latest
-    steps:
-      - name: descargar codigo
-        uses: actions/checkout@v4
-      - name: php instalatu
-        uses: shivammathur/setup-php@v2
+name: CI PHP - Ariketa 2
+on: [push] 
+ 
+jobs: 
+  build-and-test: 
+    runs-on: ubuntu-latest 
+    steps: 
+      - name: Checkout repo 
+        uses: actions/checkout@v4 
+ 
+      - name: Setup PHP 
+        uses: shivammathur/setup-php@v2 
         with: 
           php-version: '8.1'        # Instalar PHP 8.1 (ajusta según versión requerida) 
-          extensions: mbstring, dom # Ejemplo: extensiones necesarias, separadas por coma
+          extensions: mbstring, dom # Ejemplo: extensiones necesarias, separadas por coma 
+ 
       - name: Instalar dependencias con Composer 
         run: composer install 
+ 
       - name: Ejecutar pruebas PHP 
-        run: vendor/bin/phpunit
+        run: vendor/bin/phpunit 
       - name: mensaje final
         run: echo "flujo correcto"
         
